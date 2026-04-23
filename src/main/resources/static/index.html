@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LiveBid — Marketplace</title>
+    <meta name="description" content="Browse and bid on live auctions in real-time">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+</head>
+<body>
+
+    <!-- ── Auth Header ─────────────────────────────────────────────────── -->
+    <header class="auth-header">
+        <div class="brand">⚡ LiveBid</div>
+        <nav class="header-nav">
+            <span class="nav-link active">Marketplace</span>
+            <!-- adminNavLink is injected here by auth.js only for ADMIN users -->
+            <span id="adminNavSlot"></span>
+        </nav>
+
+        <div id="authArea">
+            <div id="g_id_onload"
+                 data-client_id="351912686298-nfc0g4las7uah0k1q4d1h7lmsicnikr2.apps.googleusercontent.com"
+                 data-callback="handleGoogleSignIn"
+                 data-auto_prompt="false">
+            </div>
+            <div class="g_id_signin" data-type="standard" data-size="medium"
+                 data-theme="outline" data-text="sign_in_with" data-shape="pill">
+            </div>
+        </div>
+
+        <div id="userInfo" class="user-info hidden">
+            <img id="userAvatar" src="" alt="avatar">
+            <span id="userName"></span>
+            <button class="btn-ghost" id="createAuctionBtn" onclick="openCreateModal()">+ List Item</button>
+            <button class="btn-ghost btn-danger" onclick="signOut()">Sign Out</button>
+        </div>
+    </header>
+
+    <!-- ── Create Auction Modal ────────────────────────────────────────── -->
+    <div id="createModal" class="modal-backdrop hidden">
+        <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="modal-header">
+                <h2 id="modalTitle">List Your Item</h2>
+                <button class="modal-close" onclick="closeCreateModal()" aria-label="Close">✕</button>
+            </div>
+            <div class="form-group">
+                <label for="m-title">Title</label>
+                <input type="text" id="m-title" placeholder="e.g. Vintage Rolex Daytona">
+            </div>
+            <div class="form-group">
+                <label for="m-desc">Description</label>
+                <input type="text" id="m-desc" placeholder="Brief description of the item">
+            </div>
+            <div class="form-group">
+                <label for="m-price">Starting Price (₹)</label>
+                <input type="number" id="m-price" placeholder="e.g. 1000" min="1">
+            </div>
+            <div class="form-group">
+                <label for="m-duration">Duration (hours)</label>
+                <input type="number" id="m-duration" placeholder="e.g. 24" min="1" max="168">
+            </div>
+            <div id="modalStatus" class="status-message"></div>
+            <button id="submitAuctionBtn" onclick="submitCreateAuction()">Create Auction</button>
+        </div>
+    </div>
+
+    <!-- ── Main Content ────────────────────────────────────────────────── -->
+    <main class="marketplace-main">
+
+        <div class="marketplace-header">
+            <h1 class="page-title">🔥 Live Auctions</h1>
+            <p class="page-subtitle">Ending soonest first • Updates in real-time</p>
+        </div>
+
+        <!-- Auction Grid -->
+        <div id="auctionGrid" class="auction-grid">
+            <div class="grid-loading">
+                <div class="spinner"></div>
+                <p>Loading live auctions…</p>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="auth.js"></script>
+    <script src="marketplace.js"></script>
+</body>
+</html>

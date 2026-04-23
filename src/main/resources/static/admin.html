@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard — LiveBid</title>
+    <meta name="description" content="LiveBid admin panel — manage active auctions">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <!-- auth.js must load before admin.js -->
+    <script src="auth.js" defer></script>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+</head>
+<body>
+
+    <header class="auth-header">
+        <div class="brand">⚙️ Admin Panel</div>
+        <nav class="header-nav">
+            <a href="index.html" class="nav-link">← Marketplace</a>
+        </nav>
+
+        <div id="authArea">
+            <div id="g_id_onload"
+                 data-client_id="351912686298-nfc0g4las7uah0k1q4d1h7lmsicnikr2.apps.googleusercontent.com"
+                 data-callback="handleGoogleSignIn"
+                 data-auto_prompt="false">
+            </div>
+            <div class="g_id_signin" data-type="standard" data-size="medium"
+                 data-theme="outline" data-text="sign_in_with" data-shape="pill">
+            </div>
+        </div>
+
+        <div id="userInfo" class="user-info hidden">
+            <img id="userAvatar" src="" alt="avatar">
+            <span id="userName"></span>
+            <button class="btn-ghost btn-danger" onclick="signOut()">Sign Out</button>
+        </div>
+    </header>
+
+    <!-- Access denied gate (shown briefly while role is being verified) -->
+    <div id="accessGate" class="hidden" style="text-align:center;padding:4rem;color:var(--muted);">
+        <p>🔐 Verifying admin access…</p>
+    </div>
+
+    <div id="adminContent" class="admin-container">
+
+        <!-- ── Create Auction ─────────────────────────────────────────── -->
+        <div class="admin-card">
+            <h2>➕ Create Auction</h2>
+            <div class="form-group">
+                <label for="aTitle">Title</label>
+                <input type="text" id="aTitle" placeholder="e.g. Vintage Rolex Daytona">
+            </div>
+            <div class="form-group">
+                <label for="aDesc">Description</label>
+                <input type="text" id="aDesc" placeholder="Brief description of the item">
+            </div>
+            <div class="form-group">
+                <label for="aPrice">Starting Price (₹)</label>
+                <input type="number" id="aPrice" placeholder="e.g. 1000" min="1">
+            </div>
+            <div class="form-group">
+                <label for="aDuration">Duration (hours)</label>
+                <input type="number" id="aDuration" placeholder="e.g. 24" min="1" max="720">
+            </div>
+            <div id="createStatus" class="status-message"></div>
+            <button id="createBtn" onclick="adminCreateAuction()">Create Auction</button>
+        </div>
+
+        <!-- ── Active Auctions Table ──────────────────────────────────── -->
+        <div class="admin-card">
+            <div class="admin-card-header">
+                <h2>📋 Active Auctions</h2>
+                <button class="btn-ghost" onclick="loadActiveAuctions()" style="font-size:0.8rem;">↻ Refresh</button>
+            </div>
+
+            <div id="auctionTableWrap">
+                <div class="grid-loading"><div class="spinner"></div><p>Loading auctions…</p></div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="admin.js" defer></script>
+</body>
+</html>

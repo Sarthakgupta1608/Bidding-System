@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bidding Room — LiveBid</title>
+    <meta name="description" content="Real-time bidding room">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+</head>
+<body>
+
+    <!-- ── Auth Header ────────────────────────────────────────────────── -->
+    <header class="auth-header">
+        <a href="index.html" class="brand">⚡ LiveBid</a>
+        <nav class="header-nav">
+            <a href="index.html" class="nav-link">← Marketplace</a>
+            <!-- adminNavLink is injected here by auth.js only for ADMIN users -->
+            <span id="adminNavSlot"></span>
+        </nav>
+
+        <div id="authArea">
+            <div id="g_id_onload"
+                 data-client_id="351912686298-nfc0g4las7uah0k1q4d1h7lmsicnikr2.apps.googleusercontent.com"
+                 data-callback="handleGoogleSignIn"
+                 data-auto_prompt="false">
+            </div>
+            <div class="g_id_signin" data-type="standard" data-size="medium"
+                 data-theme="outline" data-text="sign_in_with" data-shape="pill">
+            </div>
+        </div>
+
+        <div id="userInfo" class="user-info hidden">
+            <img id="userAvatar" src="" alt="avatar">
+            <span id="userName"></span>
+            <button class="btn-ghost btn-danger" onclick="signOut()">Sign Out</button>
+        </div>
+    </header>
+
+    <!-- ── Connection Lost Overlay ────────────────────────────────────── -->
+    <div id="connectionOverlay" class="connection-overlay hidden">
+        <div class="overlay-box">
+            <div class="spinner"></div>
+            <p>Connection Lost — Reconnecting…</p>
+        </div>
+    </div>
+
+    <!-- ── Page Body ──────────────────────────────────────────────────── -->
+    <main class="page-layout">
+
+        <!-- Left: Auction Card -->
+        <section class="auction-card" aria-label="Auction Item">
+            <div class="item-badge" id="auctionBadge">LIVE AUCTION</div>
+            <h1 class="item-title" id="auctionTitle">Loading…</h1>
+            <p class="item-desc" id="auctionDesc"></p>
+
+            <!-- Countdown Timer -->
+            <div class="countdown-bar" id="countdownBar">
+                <span class="countdown-label">⏱ Ends in</span>
+                <span class="countdown-value" id="countdownTimer">--:--:--</span>
+            </div>
+
+            <div class="price-section">
+                <span class="label">Current Highest Bid</span>
+                <div class="price-display" id="currentPrice">₹—</div>
+            </div>
+
+            <!-- Guest state -->
+            <div id="guestSection" class="guest-section">
+                <p class="guest-prompt">Sign in with Google to place a bid</p>
+                <div class="g_id_signin" data-type="standard" data-size="large"
+                     data-theme="filled_blue" data-text="sign_in_with" data-shape="pill">
+                </div>
+            </div>
+
+            <!-- Bid form (auth only) -->
+            <div id="bidSection" class="bid-section hidden">
+                <input type="number" id="bidAmount" placeholder="Enter your bid" step="1.00" aria-label="Bid amount">
+                <button id="placeBidBtn">
+                    <span id="btnText">Place Bid</span>
+                    <span id="btnSpinner" class="btn-spinner hidden"></span>
+                </button>
+            </div>
+
+            <div id="statusMessage" class="status-message" role="status" aria-live="polite"></div>
+        </section>
+
+        <!-- Right: Bid History Timeline -->
+        <aside class="timeline-panel" aria-label="Bid History">
+            <h2 class="timeline-title">📋 Bid History</h2>
+            <div id="bidTimeline" class="timeline-list">
+                <p class="timeline-empty">No bids yet. Be the first!</p>
+            </div>
+        </aside>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7.0.0/bundles/stomp.umd.min.js"></script>
+    <script src="auth.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
